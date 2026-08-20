@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+    <title>The Girlfriend Trial ❤️</title>
+
+    <style>
+        /* =====================================================
+   RESET
+===================================================== */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+        
+        body {
+            min-height: 100dvh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: radial-gradient( circle at top, #54245f, #1b1025 55%, #090611);
+            color: white;
+            overflow: hidden;
+        }
+        /* =====================================================
+   BACKGROUND
+===================================================== */
+        
+        .stars {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient( white 1px, transparent 1px);
+            background-size: 45px 45px;
+            opacity: 0.15;
+            animation: starsMove 25s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes starsMove {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-45px);
+            }
+        }
+        /* =====================================================
+   FLOATING HEARTS
+===================================================== */
+        
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatHeart linear infinite;
+            opacity: 0.65;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) scale(0.7) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110dvh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* =====================================================
+   GAME
+===================================================== */
+        
+        .game {
+            position: relative;
+            z-index: 5;
+            width: min( 94%, 560px);
+            height: min( 92dvh, 760px);
+            margin: auto;
+            top: 4dvh;
+            background: rgba( 17, 10, 27, 0.94);
+            border: 1px solid rgba( 255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: 0 25px 80px rgba( 0, 0, 0, 0.55);
+            overflow-y: auto;
+            padding: clamp(20px, 5vw, 35px);
+            text-align: center;
+            backdrop-filter: blur(15px);
+        }
+        /* =====================================================
+   PROGRESS
+===================================================== */
+        
+        .progress-container {
+            width: 100%;
+            height: 7px;
+            background: rgba( 255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient( 90deg, #ff4f81, #ff9ec0);
+            transition: width 0.5s ease;
+            border-radius: 20px;
+        }
+        /* =====================================================
+   PAGES
+===================================================== */
+        
+        .page {
+            display: none;
+            animation: pageIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* =====================================================
+   TYPOGRAPHY
+===================================================== */
+        
+        .icon {
+            font-size: clamp( 55px, 15vw, 90px);
+            margin-bottom: 12px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        h1 {
+            font-size: clamp( 27px, 8vw, 40px);
+            color: #ff7fa7;
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            font-size: clamp( 22px, 6vw, 30px);
+            color: #ff9fbd;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            color: #ddd;
+            font-size: clamp( 15px, 4.3vw, 18px);
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            color: #ff8eae;
+            font-weight: bold;
+        }
+        /* =====================================================
+   BUTTONS
+===================================================== */
+        
+        button {
+            border: none;
+            min-height: 48px;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-size: clamp( 14px, 4vw, 17px);
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .primary {
+            background: linear-gradient( 135deg, #ff477c, #ff729a);
+            color: white;
+            box-shadow: 0 8px 25px rgba( 255, 71, 124, 0.3);
+            margin-top: 25px;
+        }
+        
+        .primary:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        /* =====================================================
+   CASE FILE
+===================================================== */
+        
+        .case-file {
+            margin-top: 20px;
+            padding: 20px;
+            text-align: left;
+            border-radius: 18px;
+            background: rgba( 255, 255, 255, 0.06);
+            border-left: 4px solid #ff5d8a;
+        }
+        
+        .case-file p {
+            font-size: 15px;
+            margin: 7px 0;
+        }
+        /* =====================================================
+   EVIDENCE
+===================================================== */
+        
+        .evidence {
+            display: none;
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba( 255, 94, 138, 0.12);
+            border: 1px solid rgba( 255, 94, 138, 0.25);
+            animation: evidenceIn 0.4s ease;
+        }
+        
+        @keyframes evidenceIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        /* =====================================================
+   OPTIONS
+===================================================== */
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 22px;
+        }
+        
+        .option {
+            width: 100%;
+            background: rgba( 255, 255, 255, 0.07);
+            color: #eee;
+            border: 1px solid rgba( 255, 255, 255, 0.12);
+        }
+        
+        .option:hover {
+            background: rgba( 255, 95, 140, 0.18);
+        }
+        
+        .option.selected {
+            background: #ff4f81;
+            border-color: #ff4f81;
+            color: white;
+        }
+        /* =====================================================
+   REACTION
+===================================================== */
+        
+        .reaction {
+            display: none;
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 16px;
+            background: rgba( 255, 255, 255, 0.06);
+            color: #ff9fbd;
+            line-height: 1.6;
+            animation: pageIn 0.4s ease;
+        }
+        /* =====================================================
+   MYSTERY BOXES
+===================================================== */
+        
+        .boxes {
+            display: grid;
+            grid-template-columns: repeat( 3, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .box {
+            min-height: 130px;
+            border-radius: 18px;
+            background: linear-gradient( 145deg, #702b69, #3b1c4d);
+            border: 1px solid rgba( 255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .box span {
+            font-size: 13px;
+            color: #ddd;
+            margin-top: 8px;
+        }
+        
+        .box:hover {
+            transform: translateY(-7px) rotate(-2deg);
+            box-shadow: 0 12px 30px rgba( 255, 80, 140, 0.25);
+        }
+        
+        .box.opened {
+            transform: scale(0.96);
+            opacity: 0.7;
+        }
+        /* =====================================================
+   MEMORY
+===================================================== */
+        
+        .memory-card {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba( 255, 255, 255, 0.05);
+        }
+        /* =====================================================
+   ESCAPING BUTTON
+===================================================== */
+        
+        .reward-area {
+            position: relative;
+            height: 220px;
+            margin-top: 20px;
+        }
+        
+        #rewardButton {
+            position: absolute;
+            left: 50%;
+            top: 75px;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        /* =====================================================
+   SECRET LEVEL
+===================================================== */
+        
+        .secret {
+            font-size: clamp( 65px, 20vw, 110px);
+            animation: secretPulse 1.2s infinite;
+        }
+        
+        @keyframes secretPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        /* =====================================================
+   TYPEWRITER
+===================================================== */
+        
+        .typewriter {
+            margin-top: 20px;
+            text-align: left;
+            min-height: 200px;
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba( 255, 255, 255, 0.05);
+            color: #eee;
+            line-height: 1.8;
+            font-size: clamp( 15px, 4vw, 18px);
+        }
+        /* =====================================================
+   CONFETTI
+===================================================== */
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            z-index: 100;
+            animation: confettiFall 3s linear forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(110dvh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* =====================================================
+   MOBILE
+===================================================== */
+        
+        @media (max-width: 420px) {
+            .game {
+                width: 96%;
+                height: 94dvh;
+                top: 3dvh;
+                border-radius: 22px;
+                padding: 20px 16px;
+            }
+            .boxes {
+                gap: 7px;
+            }
+            .box {
+                min-height: 110px;
+                font-size: 38px;
+            }
+            .box span {
+                font-size: 11px;
+            }
+        }
+        /* =====================================================
+   LANDSCAPE PHONES
+===================================================== */
+        
+        @media ( max-height: 560px) and ( orientation: landscape) {
+            .game {
+                top: 2dvh;
+                height: 96dvh;
+                padding: 15px 25px;
+            }
+            .icon {
+                font-size: 42px;
+                margin-bottom: 5px;
+            }
+            h1 {
+                font-size: 25px;
+                margin-bottom: 8px;
+            }
+            p {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            .options {
+                gap: 7px;
+                margin-top: 12px;
+            }
+            button {
+                min-height: 40px;
+                padding: 9px 16px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="stars"></div>
+
+
+    <!-- Floating hearts -->
+
+    <div class="heart" style="left:8%;animation-duration:9s;">
+        ❤️
+    </div>
+
+    <div class="heart" style="left:24%;animation-duration:12s;animation-delay:2s;">
+        💕
+    </div>
+
+    <div class="heart" style="left:45%;animation-duration:10s;animation-delay:4s;">
+        💗
+    </div>
+
+    <div class="heart" style="left:68%;animation-duration:13s;animation-delay:1s;">
+        ❤️
+    </div>
+
+    <div class="heart" style="left:87%;animation-duration:11s;animation-delay:3s;">
+        💖
+    </div>
+
+
+    <div class="game">
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-container">
+
+            <div id="progress" class="progress">
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+     PAGE 1 — INTRO
+================================================= -->
+
+        <section id="page1" class="page active">
+
+            <div class="icon">
+                🚨
+            </div>
+
+            <h1>
+                THE GIRLFRIEND TRIAL
+            </h1>
+
+            <p>
+
+                ⚠️ <strong>CONFIDENTIAL</strong>
+
+                <br><br> You have been selected for a highly important investigation.
+
+                <br><br> Your crime?
+
+                <br>
+
+                <span class="highlight">
+            Being suspiciously cute.
+        </span> 😂❤️
+
+                <br><br> There is only one way to prove your innocence.
+
+            </p>
+
+            <button class="primary" onclick="goToPage(2)">
+
+        ACCEPT THE CASE 🕵️‍♀️
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 2 — CASE FILE
+================================================= -->
+
+        <section id="page2" class="page">
+
+            <div class="icon">
+                🕵️
+            </div>
+
+            <h2>
+                CASE FILE #143 ❤️
+            </h2>
+
+            <div class="case-file">
+
+                <p>
+                    👤 <strong>Suspect:</strong>Christella &nbsp;Mrs.&nbsp;ISHIMWE
+                </p>
+
+                <p>
+                    ❤️ <strong>Main crime:</strong> Stealing someone's heart
+                </p>
+
+                <p>
+                    😂 <strong>Additional crimes:</strong> Making someone smile for absolutely no reason
+                </p>
+
+                <p>
+                    👀 <strong>Status:</strong> Highly suspicious
+                </p>
+
+            </div>
+
+            <p style="margin-top:20px;">
+
+                Do you plead...
+
+                <br>
+
+                <strong>GUILTY?</strong> 😏
+
+            </p>
+
+
+            <div class="options">
+
+                <button class="option" onclick="plead(0)">
+
+            😇 Completely innocent
+
+        </button>
+
+                <button class="option" onclick="plead(1)">
+
+            🤔 I'm not sure
+
+        </button>
+
+                <button class="option" onclick="plead(2)">
+
+            😏 Maybe a little
+
+        </button>
+
+                <button class="option" onclick="plead(3)">
+
+            ❤️ I stole yours
+
+        </button>
+
+            </div>
+
+
+            <div id="pleadReaction" class="reaction">
+            </div>
+
+
+            <button id="pleadNext" class="primary" style="display:none;" onclick="goToPage(3)">
+
+        CONTINUE INVESTIGATION 🔎
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 3 — EVIDENCE
+================================================= -->
+
+        <section id="page3" class="page">
+
+            <div class="icon">
+                🔎
+            </div>
+
+            <h2>
+                EVIDENCE ROOM
+            </h2>
+
+            <p>
+
+                We have collected some suspicious evidence.
+
+                <br><br> Tap each piece of evidence to investigate it.
+
+            </p>
+
+
+            <div class="case-file">
+
+                <div class="evidence" id="evidence1">
+
+                    📸 <strong>Evidence #1</strong>
+
+                    <br> Someone smiled at their phone because of your messages.
+
+                </div>
+
+
+                <div class="evidence" id="evidence2">
+
+                    📸 <strong>Evidence #2</strong>
+
+                    <br> Someone randomly thinks about you during the day.
+
+                </div>
+
+
+                <div class="evidence" id="evidence3">
+
+                    📸 <strong>Evidence #3</strong>
+
+                    <br> Someone is still reading this instead of escaping. 😂
+
+                </div>
+
+            </div>
+
+
+            <div class="options">
+
+                <button class="option" onclick="showEvidence(1)">
+
+            📂 Examine Evidence #1
+
+        </button>
+
+                <button class="option" onclick="showEvidence(2)">
+
+            📂 Examine Evidence #2
+
+        </button>
+
+                <button class="option" onclick="showEvidence(3)">
+
+            📂 Examine Evidence #3
+
+        </button>
+
+            </div>
+
+
+            <button id="evidenceNext" class="primary" style="display:none;" onclick="goToPage(4)">
+
+        THE EVIDENCE IS CLEAR 😭
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 4 — MYSTERY BOX
+================================================= -->
+
+        <section id="page4" class="page">
+
+            <div class="icon">
+                🎁
+            </div>
+
+            <h2>
+                THE MYSTERY BOX
+            </h2>
+
+            <p>
+
+                Three boxes.
+
+                <br> One choice.
+
+                <br> Pick carefully. 👀
+
+            </p>
+
+
+            <div class="boxes">
+
+
+                <div class="box" onclick="openBox(0)">
+
+                    🎁
+
+                    <span>
+                BOX 1
+            </span>
+
+                </div>
+
+
+                <div class="box" onclick="openBox(1)">
+
+                    🎁
+
+                    <span>
+                BOX 2
+            </span>
+
+                </div>
+
+
+                <div class="box" onclick="openBox(2)">
+
+                    🎁
+
+                    <span>
+                BOX 3
+            </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div id="boxReaction" class="reaction">
+            </div>
+
+
+            <button id="boxNext" class="primary" style="display:none;" onclick="goToPage(5)">
+
+        WHAT'S NEXT? 👀
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 5 — MEMORY TEST
+================================================= -->
+
+        <section id="page5" class="page">
+
+            <div class="icon">
+                🧠
+            </div>
+
+            <h2>
+                MEMORY CHECK
+            </h2>
+
+            <p>
+
+                Let's see how good your memory is. 👀
+
+                <br><br> Which answer sounds most like something <strong>we</strong> would actually do?
+
+            </p>
+
+
+            <div class="memory-card">
+
+                <div class="options">
+
+                    <button class="option" onclick="memoryAnswer(0)">
+
+                😂 Laugh about something
+                completely stupid
+
+            </button>
+
+
+                    <button class="option" onclick="memoryAnswer(1)">
+
+                ❤️ Have a serious
+                conversation
+
+            </button>
+
+
+                    <button class="option" onclick="memoryAnswer(2)">
+
+                🥹 Make a random
+                little memory
+
+            </button>
+
+
+                    <button class="option" onclick="memoryAnswer(3)">
+
+                😭 All of the above
+
+            </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="memoryReaction" class="reaction">
+            </div>
+
+
+            <button id="memoryNext" class="primary" style="display:none;" onclick="goToPage(6)">
+
+        NEXT LEVEL 🎮
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 6 — ESCAPING REWARD
+================================================= -->
+
+        <section id="page6" class="page">
+
+            <div class="icon">
+                🎁
+            </div>
+
+            <h2>
+                YOUR REWARD
+            </h2>
+
+            <p>
+
+                Congratulations.
+
+                <br><br> You have survived the investigation.
+
+                <br><br> Click the button below to claim your reward. 😌
+
+            </p>
+
+
+            <div class="reward-area">
+
+                <button id="rewardButton" class="primary">
+
+            CLAIM MY REWARD 🎁
+
+        </button>
+
+            </div>
+
+
+            <div id="rewardReaction" class="reaction">
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 7 — SECRET LEVEL
+================================================= -->
+
+        <section id="page7" class="page">
+
+            <div class="secret">
+                🔐
+            </div>
+
+            <h1>
+                WAIT...
+            </h1>
+
+            <p>
+
+                You found something that wasn't supposed to be here. 👀
+
+                <br><br>
+
+                <strong>
+            SECRET LEVEL UNLOCKED.
+        </strong>
+
+            </p>
+
+
+            <button class="primary" onclick="goToPage(8)">
+
+        OPEN SECRET LEVEL ❤️
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 8 — SWEET MESSAGE
+================================================= -->
+
+        <section id="page8" class="page">
+
+            <div class="icon">
+                🥹❤️
+            </div>
+
+            <h2>
+                Okay... enough teasing.
+            </h2>
+
+            <p>
+
+                The investigation is officially over.
+
+            </p>
+
+
+            <div id="typewriter" class="typewriter">
+            </div>
+
+
+            <button id="finalButton" class="primary" style="display:none;" onclick="finishGame()">
+
+        COMPLETE THE MISSION ❤️
+
+    </button>
+
+        </section>
+
+
+        <!-- =================================================
+     PAGE 9 — FINAL
+================================================= -->
+
+        <section id="page9" class="page">
+
+            <div class="icon">
+                💖
+            </div>
+
+            <h1>
+                CASE CLOSED ❤️
+            </h1>
+
+            <p>
+
+                After careful investigation...
+
+                <br><br> The verdict is:
+
+            </p>
+
+
+            <div class="case-file">
+
+                <h2>
+                    GUILTY.
+                </h2>
+
+                <p>
+
+                    Guilty of being cute.
+
+                    <br> Guilty of making someone smile.
+
+                    <br> Guilty of becoming incredibly special. ❤️
+
+                </p>
+
+            </div>
+
+
+            <p style="margin-top:20px;">
+
+                And unfortunately...
+
+                <br>
+
+                <strong>
+            there is no punishment
+            for that crime.
+        </strong> 😂❤️
+
+            </p>
+
+
+            <button class="primary" onclick="celebrate()">
+
+        ACCEPT MY VERDICT ❤️
+
+    </button>
+
+        </section>
+
+
+    </div>
+
+
+    <script>
+        /* =====================================================
+                                                                                                                                                                                                                                                                                                                   PAGE SYSTEM
+                                                                                                                                                                                                                                                                                                                ===================================================== */
+
+        let currentPage = 1;
+
+
+        function goToPage(page) {
+
+            document
+                .querySelectorAll(".page")
+                .forEach(element => {
+
+                    element.classList.remove(
+                        "active"
+                    );
+
+                });
+
+
+            document
+                .getElementById(
+                    "page" + page
+                )
+                .classList.add(
+                    "active"
+                );
+
+
+            currentPage = page;
+
+
+            updateProgress();
+
+
+            document
+                .querySelector(".game")
+                .scrollTop = 0;
+
+
+            if (page === 8) {
+
+                startTypewriter();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           PROGRESS
+        ===================================================== */
+
+        function updateProgress() {
+
+            const progress =
+                document.getElementById(
+                    "progress"
+                );
+
+
+            const percent =
+                ((currentPage - 1) / 8) * 100;
+
+
+            progress.style.width =
+                percent + "%";
+        }
+
+
+        /* =====================================================
+           PLEA
+        ===================================================== */
+
+        function plead(choice) {
+
+            const buttons =
+                document
+                .querySelectorAll(
+                    "#page2 .option"
+                );
+
+
+            buttons.forEach(button => {
+
+                button.classList.remove(
+                    "selected"
+                );
+
+            });
+
+
+            buttons[choice]
+                .classList.add(
+                    "selected"
+                );
+
+
+            const messages = [
+
+                "🚨 LIE DETECTED! Please stop lying to the investigation. 😂",
+
+                "🤔 Interesting... the court will need more evidence.",
+
+                "😏 AHA! We knew you were hiding something.",
+
+                "❤️ CONFESSION ACCEPTED. Case getting very interesting..."
+
+            ];
+
+
+            document
+                .getElementById(
+                    "pleadReaction"
+                )
+                .innerHTML =
+                messages[choice];
+
+
+            document
+                .getElementById(
+                    "pleadReaction"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "pleadNext"
+                )
+                .style.display =
+                "inline-block";
+        }
+
+
+        /* =====================================================
+           EVIDENCE
+        ===================================================== */
+
+        let evidenceCount = 0;
+
+
+        function showEvidence(number) {
+
+            const evidence =
+                document.getElementById(
+                    "evidence" + number
+                );
+
+
+            if (
+                evidence.style.display !==
+                "block"
+            ) {
+
+                evidence.style.display =
+                    "block";
+
+                evidenceCount++;
+
+            }
+
+
+            if (evidenceCount >= 3) {
+
+                document
+                    .getElementById(
+                        "evidenceNext"
+                    )
+                    .style.display =
+                    "inline-block";
+
+            }
+        }
+
+
+        /* =====================================================
+           MYSTERY BOX
+        ===================================================== */
+
+        let boxOpened = false;
+
+
+        function openBox(number) {
+
+            if (boxOpened) return;
+
+
+            boxOpened = true;
+
+
+            const boxes =
+                document
+                .querySelectorAll(
+                    ".box"
+                );
+
+
+            boxes[number]
+                .classList.add(
+                    "opened"
+                );
+
+
+            const messages = [
+
+                "😂 BOX 1: Your reward is a terrible joke... Why did I make this game? Because apparently texting you normally wasn't enough. 😭❤️",
+
+                "🥹 BOX 2: SECRET MESSAGE — Sometimes I randomly smile when I remember something you said. ❤️",
+
+                "💖 BOX 3: DANGEROUS CONTENT — You may not realize it, but you've become one of my favorite parts of my life."
+
+            ];
+
+
+            document
+                .getElementById(
+                    "boxReaction"
+                )
+                .innerHTML =
+                messages[number];
+
+
+            document
+                .getElementById(
+                    "boxReaction"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "boxNext"
+                )
+                .style.display =
+                "inline-block";
+        }
+
+
+        /* =====================================================
+           MEMORY
+        ===================================================== */
+
+        function memoryAnswer(choice) {
+
+            const buttons =
+                document
+                .querySelectorAll(
+                    "#page5 .option"
+                );
+
+
+            buttons.forEach(button => {
+
+                button.classList.remove(
+                    "selected"
+                );
+
+            });
+
+
+            buttons[choice]
+                .classList.add(
+                    "selected"
+                );
+
+
+            const messages = [
+
+                "😂 Correct. Honestly, we'd probably end up laughing at something completely ridiculous.",
+
+                "❤️ That's definitely part of it. The serious conversations matter too.",
+
+                "🥹 Exactly. The little moments are usually the ones we remember.",
+
+                "🏆 MEMORY LEVEL: 100%. Okayyy... somebody has been paying attention. 😏❤️"
+
+            ];
+
+
+            document
+                .getElementById(
+                    "memoryReaction"
+                )
+                .innerHTML =
+                messages[choice];
+
+
+            document
+                .getElementById(
+                    "memoryReaction"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "memoryNext"
+                )
+                .style.display =
+                "inline-block";
+        }
+
+
+        /* =====================================================
+           ESCAPING REWARD BUTTON
+        ===================================================== */
+
+        const rewardButton =
+            document.getElementById(
+                "rewardButton"
+            );
+
+
+        let rewardAttempts = 0;
+
+
+        function escapeReward() {
+
+            rewardAttempts++;
+
+
+            const area =
+                document.querySelector(
+                    ".reward-area"
+                );
+
+
+            const maxX =
+                Math.max(
+                    0,
+                    area.clientWidth -
+                    rewardButton.offsetWidth
+                );
+
+
+            const maxY =
+                Math.max(
+                    0,
+                    area.clientHeight -
+                    rewardButton.offsetHeight
+                );
+
+
+            const x =
+                Math.random() *
+                maxX;
+
+
+            const y =
+                Math.random() *
+                maxY;
+
+
+            rewardButton.style.left =
+                x + "px";
+
+
+            rewardButton.style.top =
+                y + "px";
+
+
+            rewardButton.style.transform =
+                "none";
+
+
+            if (rewardAttempts === 3) {
+
+                rewardButton.innerText =
+                    "YOU REALLY WANT IT? 😂";
+
+            }
+
+
+            if (rewardAttempts >= 5) {
+
+                rewardButton.innerText =
+                    "OKAY OKAY 😭❤️";
+
+            }
+        }
+
+
+        rewardButton.addEventListener(
+            "mouseenter",
+            escapeReward
+        );
+
+
+        rewardButton.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                escapeReward();
+
+            }, {
+                passive: false
+            }
+        );
+
+
+        /* =====================================================
+           EVENTUAL CLICK
+        ===================================================== */
+
+        rewardButton.addEventListener(
+            "click",
+            function() {
+
+                /*
+                 * After enough attempts,
+                 * let her win.
+                 */
+
+                if (rewardAttempts >= 5) {
+
+                    goToPage(7);
+
+                } else {
+
+                    escapeReward();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           TYPEWRITER
+        ===================================================== */
+
+        let typewriterStarted = false;
+
+
+        function startTypewriter() {
+
+            if (typewriterStarted)
+                return;
+
+
+            typewriterStarted = true;
+
+
+            const text =
+
+                `I don't know exactly when it happened...
+
+Maybe it was one conversation.
+
+Maybe one laugh.
+
+Maybe all those little moments I didn't think would matter.
+
+But somewhere along the way...
+
+you became someone I genuinely care about. ❤️
+
+And if making you smile was a game...
+
+I'd happily lose every single round.
+
+Not because I like losing...
+
+but because seeing you smile is a pretty good prize. 🥹❤️`;
+
+
+            const element =
+                document.getElementById(
+                    "typewriter"
+                );
+
+
+            let index = 0;
+
+
+            function type() {
+
+                if (index < text.length) {
+
+                    element.innerHTML +=
+                        text.charAt(index);
+
+                    index++;
+
+                    setTimeout(
+                        type,
+                        35
+                    );
+
+                } else {
+
+                    document
+                        .getElementById(
+                            "finalButton"
+                        )
+                        .style.display =
+                        "inline-block";
+                }
+
+            }
+
+
+            type();
+        }
+
+
+        /* =====================================================
+           FINISH
+        ===================================================== */
+
+        function finishGame() {
+
+            createConfetti();
+
+            setTimeout(
+                () => goToPage(9),
+                1200
+            );
+        }
+
+
+        /* =====================================================
+           CONFETTI
+        ===================================================== */
+
+        function createConfetti() {
+
+            const symbols = [
+                "❤️",
+                "💕",
+                "✨",
+                "💖",
+                "🥹",
+                "🎉"
+            ];
+
+
+            for (
+                let i = 0; i < 80; i++
+            ) {
+
+                const piece =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                piece.className =
+                    "confetti";
+
+
+                piece.innerText =
+                    symbols[
+                        Math.floor(
+                            Math.random() *
+                            symbols.length
+                        )
+                    ];
+
+
+                piece.style.left =
+                    Math.random() * 100 +
+                    "vw";
+
+
+                piece.style.animationDelay =
+                    Math.random() * 0.8 +
+                    "s";
+
+
+                piece.style.fontSize =
+                    (
+                        10 +
+                        Math.random() * 18
+                    ) +
+                    "px";
+
+
+                document
+                    .body
+                    .appendChild(
+                        piece
+                    );
+
+
+                setTimeout(
+                    () => piece.remove(),
+                    4000
+                );
+            }
+        }
+
+
+        /* =====================================================
+           FINAL CELEBRATION
+        ===================================================== */
+
+        function celebrate() {
+
+            createConfetti();
+
+
+            setTimeout(
+                () => {
+
+                    alert(
+                        "❤️ CASE CLOSED.\n\n" +
+                        "Verdict accepted.\n\n" +
+                        "You officially owe the investigator one smile. 😂❤️"
+                    );
+
+                },
+                500
+            );
+        }
+
+
+        /* =====================================================
+           INITIALIZE
+        ===================================================== */
+
+        updateProgress();
+    </script>
+
+</body>
+
+</html>
