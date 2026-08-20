@@ -4,17 +4,14 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width,
-      initial-scale=1.0,
-      maximum-scale=1.0,
-      user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <title>The Girlfriend Trial ❤️</title>
 
     <style>
-        /* =====================================================
-   RESET
-===================================================== */
+        /* =========================================================
+           RESET
+        ========================================================= */
         
         * {
             box-sizing: border-box;
@@ -22,31 +19,36 @@
             padding: 0;
         }
         
-        html,
-        body {
+        html {
             width: 100%;
             min-height: 100%;
+            -webkit-text-size-adjust: 100%;
         }
         
         body {
+            width: 100%;
+            min-height: 100vh;
             min-height: 100dvh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: radial-gradient( circle at top, #54245f, #1b1025 55%, #090611);
             color: white;
-            overflow: hidden;
+            background: radial-gradient( circle at 50% 0%, #61286b 0%, #25132f 42%, #0b0710 100%);
+            overflow-x: hidden;
         }
-        /* =====================================================
-   BACKGROUND
-===================================================== */
+        /* =========================================================
+           STARS
+        ========================================================= */
         
         .stars {
             position: fixed;
             inset: 0;
-            background-image: radial-gradient( white 1px, transparent 1px);
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient( rgba(255, 255, 255, 0.8) 1px, transparent 1px);
             background-size: 45px 45px;
-            opacity: 0.15;
-            animation: starsMove 25s linear infinite;
+            opacity: 0.12;
+            animation: starsMove 30s linear infinite;
             pointer-events: none;
+            z-index: 0;
         }
         
         @keyframes starsMove {
@@ -57,17 +59,20 @@
                 transform: translateY(-45px);
             }
         }
-        /* =====================================================
-   FLOATING HEARTS
-===================================================== */
+        /* =========================================================
+           FLOATING HEARTS
+        ========================================================= */
         
         .heart {
             position: fixed;
-            bottom: -50px;
+            left: var(--left, 50%);
+            bottom: -60px;
+            font-size: clamp(18px, 4vw, 30px);
             pointer-events: none;
             z-index: 1;
-            animation: floatHeart linear infinite;
-            opacity: 0.65;
+            opacity: 0.55;
+            animation: floatHeart var(--duration, 10s) linear infinite;
+            animation-delay: var(--delay, 0s);
         }
         
         @keyframes floatHeart {
@@ -76,60 +81,77 @@
                 opacity: 0;
             }
             15% {
-                opacity: 0.7;
+                opacity: 0.65;
             }
             100% {
-                transform: translateY(-110dvh) scale(1.2) rotate(360deg);
+                transform: translateY(-120vh) scale(1.15) rotate(360deg);
                 opacity: 0;
             }
         }
-        /* =====================================================
-   GAME
-===================================================== */
+        /* =========================================================
+           GAME CONTAINER
+        ========================================================= */
         
         .game {
             position: relative;
             z-index: 5;
-            width: min( 94%, 560px);
-            height: min( 92dvh, 760px);
-            margin: auto;
-            top: 4dvh;
-            background: rgba( 17, 10, 27, 0.94);
-            border: 1px solid rgba( 255, 255, 255, 0.12);
-            border-radius: 28px;
-            box-shadow: 0 25px 80px rgba( 0, 0, 0, 0.55);
+            width: min( calc(100% - 24px), 620px);
+            min-height: calc(100dvh - 24px);
+            max-height: 820px;
+            margin: 12px auto;
+            padding: clamp( 20px, 5vw, 40px);
+            background: rgba(15, 9, 24, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: clamp(20px, 5vw, 30px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             overflow-y: auto;
-            padding: clamp(20px, 5vw, 35px);
-            text-align: center;
-            backdrop-filter: blur(15px);
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 100, 150, 0.5) transparent;
         }
-        /* =====================================================
-   PROGRESS
-===================================================== */
+        
+        .game::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .game::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .game::-webkit-scrollbar-thumb {
+            background: rgba(255, 100, 150, 0.5);
+            border-radius: 20px;
+        }
+        /* =========================================================
+           PROGRESS
+        ========================================================= */
         
         .progress-container {
             width: 100%;
-            height: 7px;
-            background: rgba( 255, 255, 255, 0.1);
-            border-radius: 20px;
-            margin-bottom: 25px;
+            height: clamp(5px, 1vw, 7px);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
             overflow: hidden;
         }
         
         .progress {
-            height: 100%;
             width: 0%;
-            background: linear-gradient( 90deg, #ff4f81, #ff9ec0);
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient( 90deg, #ff477c, #ff9fc0);
             transition: width 0.5s ease;
-            border-radius: 20px;
         }
-        /* =====================================================
-   PAGES
-===================================================== */
+        /* =========================================================
+           PAGES
+        ========================================================= */
         
         .page {
             display: none;
-            animation: pageIn 0.5s ease;
+            width: 100%;
+            animation: pageIn 0.4s ease;
         }
         
         .page.active {
@@ -139,21 +161,23 @@
         @keyframes pageIn {
             from {
                 opacity: 0;
-                transform: translateY(20px) scale(0.98);
+                transform: translateY(18px) scale(0.985);
             }
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
             }
         }
-        /* =====================================================
-   TYPOGRAPHY
-===================================================== */
+        /* =========================================================
+           TYPOGRAPHY
+        ========================================================= */
         
         .icon {
-            font-size: clamp( 55px, 15vw, 90px);
-            margin-bottom: 12px;
-            animation: heartbeat 1.5s infinite;
+            font-size: clamp( 48px, 13vw, 90px);
+            line-height: 1;
+            margin: 8px 0 18px;
+            text-align: center;
+            animation: heartbeat 1.6s infinite;
         }
         
         @keyframes heartbeat {
@@ -162,219 +186,270 @@
                 transform: scale(1);
             }
             50% {
-                transform: scale(1.1);
+                transform: scale(1.08);
             }
         }
         
         h1 {
-            font-size: clamp( 27px, 8vw, 40px);
-            color: #ff7fa7;
-            margin-bottom: 15px;
+            font-size: clamp( 26px, 7vw, 42px);
+            line-height: 1.15;
+            color: #ff83aa;
+            margin-bottom: clamp(12px, 3vw, 18px);
+            text-align: center;
+            overflow-wrap: break-word;
         }
         
         h2 {
-            font-size: clamp( 22px, 6vw, 30px);
+            font-size: clamp( 21px, 5.8vw, 31px);
+            line-height: 1.2;
             color: #ff9fbd;
-            margin-bottom: 15px;
+            margin-bottom: clamp(12px, 3vw, 18px);
+            text-align: center;
+            overflow-wrap: break-word;
         }
         
         p {
-            color: #ddd;
-            font-size: clamp( 15px, 4.3vw, 18px);
-            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto;
+            color: #dedbe2;
+            font-size: clamp( 15px, 3.8vw, 18px);
+            line-height: 1.65;
+            text-align: center;
+            overflow-wrap: break-word;
         }
         
         .highlight {
             color: #ff8eae;
-            font-weight: bold;
+            font-weight: 800;
         }
-        /* =====================================================
-   BUTTONS
-===================================================== */
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
         
         button {
+            appearance: none;
+            -webkit-appearance: none;
             border: none;
+            outline: none;
             min-height: 48px;
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-size: clamp( 14px, 4vw, 17px);
-            font-weight: 700;
+            max-width: 100%;
+            padding: 13px 20px;
+            border-radius: 999px;
             font-family: inherit;
+            font-size: clamp( 14px, 3.8vw, 17px);
+            font-weight: 700;
+            line-height: 1.25;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
             touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
-        }
-        
-        button:active {
-            transform: scale(0.95);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
         
         .primary {
-            background: linear-gradient( 135deg, #ff477c, #ff729a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: min( 100%, 360px);
+            margin: 24px auto 0;
             color: white;
+            background: linear-gradient( 135deg, #ff477c, #ff729a);
             box-shadow: 0 8px 25px rgba( 255, 71, 124, 0.3);
-            margin-top: 25px;
         }
         
         .primary:hover {
-            transform: translateY(-2px) scale(1.03);
+            transform: translateY(-2px) scale(1.02);
         }
-        /* =====================================================
-   CASE FILE
-===================================================== */
+        
+        .primary:active {
+            transform: scale(0.96);
+        }
+        /* =========================================================
+           CASE FILE
+        ========================================================= */
         
         .case-file {
-            margin-top: 20px;
-            padding: 20px;
+            width: 100%;
+            max-width: 520px;
+            margin: 20px auto;
+            padding: clamp( 16px, 4vw, 22px);
             text-align: left;
             border-radius: 18px;
-            background: rgba( 255, 255, 255, 0.06);
+            background: rgba( 255, 255, 255, 0.055);
             border-left: 4px solid #ff5d8a;
         }
         
         .case-file p {
-            font-size: 15px;
             margin: 7px 0;
+            font-size: clamp( 14px, 3.6vw, 16px);
+            line-height: 1.55;
+            text-align: left;
         }
-        /* =====================================================
-   EVIDENCE
-===================================================== */
+        /* =========================================================
+           OPTIONS
+        ========================================================= */
+        
+        .options {
+            width: 100%;
+            max-width: 520px;
+            margin: 22px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            width: 100%;
+            min-height: 50px;
+            padding: 13px 17px;
+            color: #eeeeee;
+            background: rgba( 255, 255, 255, 0.065);
+            border: 1px solid rgba( 255, 255, 255, 0.12);
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .option:hover {
+            background: rgba( 255, 95, 140, 0.17);
+        }
+        
+        .option.selected {
+            background: #ff4f81;
+            border-color: #ff4f81;
+            box-shadow: 0 5px 18px rgba( 255, 79, 129, 0.25);
+        }
+        /* =========================================================
+           REACTIONS
+        ========================================================= */
+        
+        .reaction {
+            width: 100%;
+            max-width: 520px;
+            margin: 18px auto 0;
+            padding: 15px 16px;
+            border-radius: 16px;
+            background: rgba( 255, 255, 255, 0.055);
+            color: #ff9fbd;
+            font-size: clamp( 14px, 3.7vw, 17px);
+            line-height: 1.6;
+            text-align: center;
+            animation: pageIn 0.4s ease;
+        }
+        /* =========================================================
+           EVIDENCE
+        ========================================================= */
         
         .evidence {
             display: none;
             margin-top: 12px;
             padding: 14px;
             border-radius: 14px;
-            background: rgba( 255, 94, 138, 0.12);
-            border: 1px solid rgba( 255, 94, 138, 0.25);
+            background: rgba( 255, 94, 138, 0.11);
+            border: 1px solid rgba( 255, 94, 138, 0.22);
             animation: evidenceIn 0.4s ease;
         }
         
         @keyframes evidenceIn {
             from {
                 opacity: 0;
-                transform: translateX(-20px);
+                transform: translateX(-18px);
             }
             to {
                 opacity: 1;
                 transform: translateX(0);
             }
         }
-        /* =====================================================
-   OPTIONS
-===================================================== */
-        
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-            margin-top: 22px;
-        }
-        
-        .option {
-            width: 100%;
-            background: rgba( 255, 255, 255, 0.07);
-            color: #eee;
-            border: 1px solid rgba( 255, 255, 255, 0.12);
-        }
-        
-        .option:hover {
-            background: rgba( 255, 95, 140, 0.18);
-        }
-        
-        .option.selected {
-            background: #ff4f81;
-            border-color: #ff4f81;
-            color: white;
-        }
-        /* =====================================================
-   REACTION
-===================================================== */
-        
-        .reaction {
-            display: none;
-            margin-top: 18px;
-            padding: 15px;
-            border-radius: 16px;
-            background: rgba( 255, 255, 255, 0.06);
-            color: #ff9fbd;
-            line-height: 1.6;
-            animation: pageIn 0.4s ease;
-        }
-        /* =====================================================
-   MYSTERY BOXES
-===================================================== */
+        /* =========================================================
+           MYSTERY BOXES
+        ========================================================= */
         
         .boxes {
+            width: 100%;
+            max-width: 520px;
+            margin: 25px auto 0;
             display: grid;
-            grid-template-columns: repeat( 3, 1fr);
-            gap: 12px;
-            margin-top: 25px;
+            grid-template-columns: repeat( 3, minmax(0, 1fr));
+            gap: clamp( 7px, 2vw, 14px);
         }
         
         .box {
-            min-height: 130px;
+            width: 100%;
+            min-height: clamp( 105px, 25vw, 145px);
+            padding: 10px;
             border-radius: 18px;
             background: linear-gradient( 145deg, #702b69, #3b1c4d);
             border: 1px solid rgba( 255, 255, 255, 0.15);
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            font-size: 48px;
+            justify-content: center;
+            font-size: clamp( 35px, 10vw, 52px);
             cursor: pointer;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         
         .box span {
-            font-size: 13px;
+            margin-top: 7px;
+            font-size: clamp( 10px, 2.8vw, 13px);
             color: #ddd;
-            margin-top: 8px;
         }
         
         .box:hover {
-            transform: translateY(-7px) rotate(-2deg);
+            transform: translateY(-6px) rotate(-2deg);
             box-shadow: 0 12px 30px rgba( 255, 80, 140, 0.25);
         }
         
         .box.opened {
-            transform: scale(0.96);
+            transform: scale(0.95);
             opacity: 0.7;
         }
-        /* =====================================================
-   MEMORY
-===================================================== */
+        /* =========================================================
+           MEMORY
+        ========================================================= */
         
         .memory-card {
-            margin-top: 20px;
-            padding: 18px;
+            width: 100%;
+            max-width: 520px;
+            margin: 20px auto 0;
+            padding: clamp( 14px, 4vw, 20px);
             border-radius: 18px;
             background: rgba( 255, 255, 255, 0.05);
         }
-        /* =====================================================
-   ESCAPING BUTTON
-===================================================== */
+        /* =========================================================
+           REWARD AREA
+        ========================================================= */
         
         .reward-area {
             position: relative;
-            height: 220px;
-            margin-top: 20px;
+            width: 100%;
+            max-width: 520px;
+            height: clamp( 220px, 50vw, 280px);
+            margin: 15px auto 0;
+            border-radius: 20px;
+            background: rgba( 255, 255, 255, 0.025);
+            overflow: hidden;
         }
         
         #rewardButton {
             position: absolute;
             left: 50%;
-            top: 75px;
-            transform: translateX(-50%);
-            white-space: nowrap;
+            top: 50%;
+            transform: translate( -50%, -50%);
+            width: min( 85%, 300px);
+            margin: 0;
+            white-space: normal;
+            z-index: 5;
         }
-        /* =====================================================
-   SECRET LEVEL
-===================================================== */
+        /* =========================================================
+           SECRET
+        ========================================================= */
         
         .secret {
-            font-size: clamp( 65px, 20vw, 110px);
+            font-size: clamp( 65px, 18vw, 115px);
+            line-height: 1;
+            margin: 20px 0;
+            text-align: center;
             animation: secretPulse 1.2s infinite;
         }
         
@@ -387,80 +462,114 @@
                 transform: scale(1.08);
             }
         }
-        /* =====================================================
-   TYPEWRITER
-===================================================== */
+        /* =========================================================
+           TYPEWRITER
+        ========================================================= */
         
         .typewriter {
-            margin-top: 20px;
-            text-align: left;
+            width: 100%;
+            max-width: 520px;
             min-height: 200px;
-            padding: 20px;
+            margin: 20px auto 0;
+            padding: clamp( 16px, 4vw, 22px);
+            text-align: left;
             border-radius: 18px;
             background: rgba( 255, 255, 255, 0.05);
-            color: #eee;
+            color: #eeeeee;
+            font-size: clamp( 14px, 3.8vw, 18px);
             line-height: 1.8;
-            font-size: clamp( 15px, 4vw, 18px);
+            white-space: pre-line;
+            overflow-wrap: break-word;
         }
-        /* =====================================================
-   CONFETTI
-===================================================== */
+        /* =========================================================
+           CONFETTI
+        ========================================================= */
         
         .confetti {
             position: fixed;
-            width: 10px;
-            height: 10px;
-            top: -20px;
+            top: -30px;
             z-index: 100;
-            animation: confettiFall 3s linear forwards;
             pointer-events: none;
+            animation: confettiFall 3s linear forwards;
         }
         
         @keyframes confettiFall {
             to {
-                transform: translateY(110dvh) rotate(720deg);
+                transform: translateY(110vh) rotate(720deg);
                 opacity: 0;
             }
         }
-        /* =====================================================
-   MOBILE
-===================================================== */
+        /* =========================================================
+           SMALL PHONES
+        ========================================================= */
         
-        @media (max-width: 420px) {
+        @media (max-width: 380px) {
             .game {
-                width: 96%;
-                height: 94dvh;
-                top: 3dvh;
-                border-radius: 22px;
-                padding: 20px 16px;
-            }
-            .boxes {
-                gap: 7px;
-            }
-            .box {
-                min-height: 110px;
-                font-size: 38px;
-            }
-            .box span {
-                font-size: 11px;
-            }
-        }
-        /* =====================================================
-   LANDSCAPE PHONES
-===================================================== */
-        
-        @media ( max-height: 560px) and ( orientation: landscape) {
-            .game {
-                top: 2dvh;
-                height: 96dvh;
-                padding: 15px 25px;
+                width: calc(100% - 14px);
+                min-height: calc(100dvh - 14px);
+                margin: 7px auto;
+                padding: 16px 13px;
+                border-radius: 18px;
             }
             .icon {
-                font-size: 42px;
-                margin-bottom: 5px;
+                font-size: 48px;
+                margin-bottom: 12px;
             }
             h1 {
                 font-size: 25px;
+            }
+            h2 {
+                font-size: 21px;
+            }
+            p {
+                font-size: 14px;
+                line-height: 1.55;
+            }
+            button {
+                min-height: 48px;
+                padding: 11px 14px;
+            }
+            .boxes {
+                gap: 5px;
+            }
+            .box {
+                min-height: 100px;
+                border-radius: 14px;
+            }
+        }
+        /* =========================================================
+           TABLETS
+        ========================================================= */
+        
+        @media (min-width: 700px) {
+            .game {
+                width: min( calc(100% - 40px), 650px);
+                min-height: calc(100dvh - 40px);
+                max-height: 850px;
+                margin: 20px auto;
+            }
+        }
+        /* =========================================================
+           LANDSCAPE PHONES
+        ========================================================= */
+        
+        @media ( orientation: landscape) and ( max-height: 600px) {
+            .game {
+                width: min( 94vw, 850px);
+                min-height: calc(100dvh - 12px);
+                margin: 6px auto;
+                padding: 14px 25px;
+            }
+            .icon {
+                font-size: 42px;
+                margin: 4px 0 8px;
+            }
+            h1 {
+                font-size: 25px;
+                margin-bottom: 8px;
+            }
+            h2 {
+                font-size: 21px;
                 margin-bottom: 8px;
             }
             p {
@@ -468,12 +577,52 @@
                 line-height: 1.4;
             }
             .options {
+                margin-top: 12px;
                 gap: 7px;
+            }
+            .option {
+                min-height: 42px;
+                padding: 9px 14px;
+            }
+            .primary {
+                margin-top: 12px;
+                min-height: 42px;
+            }
+            .case-file {
+                margin: 10px auto;
+                padding: 12px;
+            }
+            .boxes {
                 margin-top: 12px;
             }
-            button {
-                min-height: 40px;
-                padding: 9px 16px;
+            .box {
+                min-height: 90px;
+            }
+            .reward-area {
+                height: 160px;
+            }
+        }
+        /* =========================================================
+           REDUCED MOTION
+        ========================================================= */
+        
+        @media ( prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        /* =========================================================
+           SAFE AREA
+        ========================================================= */
+        
+        @supports ( padding: env(safe-area-inset-top)) {
+            .game {
+                padding-top: max( 20px, env(safe-area-inset-top));
+                padding-bottom: max( 20px, env(safe-area-inset-bottom));
             }
         }
     </style>
@@ -482,11 +631,10 @@
 
 <body>
 
-
     <div class="stars"></div>
 
 
-    <!-- Floating hearts -->
+    <!-- FLOATING HEARTS -->
 
     <div class="heart" style="left:8%;animation-duration:9s;">
         ❤️
@@ -509,22 +657,18 @@
     </div>
 
 
-    <div class="game">
-
+    <main class="game">
 
         <!-- PROGRESS -->
 
         <div class="progress-container">
-
-            <div id="progress" class="progress">
-            </div>
-
+            <div id="progress" class="progress"></div>
         </div>
 
 
-        <!-- =================================================
-     PAGE 1 — INTRO
-================================================= -->
+        <!-- =====================================================
+             PAGE 1
+        ====================================================== -->
 
         <section id="page1" class="page active">
 
@@ -547,25 +691,25 @@
                 <br>
 
                 <span class="highlight">
-            Being suspiciously cute.
-        </span> 😂❤️
+                    Being suspiciously cute.
+                </span> 😂❤️
 
                 <br><br> There is only one way to prove your innocence.
 
             </p>
 
-            <button class="primary" onclick="goToPage(2)">
+            <button type="button" class="primary" onclick="goToPage(2)">
 
-        ACCEPT THE CASE 🕵️‍♀️
+                ACCEPT THE CASE 🕵️‍♀️
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 2 — CASE FILE
-================================================= -->
+        <!-- =====================================================
+             PAGE 2
+        ====================================================== -->
 
         <section id="page2" class="page">
 
@@ -580,7 +724,7 @@
             <div class="case-file">
 
                 <p>
-                    👤 <strong>Suspect:</strong>Christella &nbsp;Mrs.&nbsp;ISHIMWE
+                    👤 <strong>Suspect:</strong> Christella Mrs. ISHIMWE
                 </p>
 
                 <p>
@@ -610,49 +754,50 @@
 
             <div class="options">
 
-                <button class="option" onclick="plead(0)">
+                <button type="button" class="option" onclick="plead(0)">
 
-            😇 Completely innocent
+                    😇 Completely innocent
 
-        </button>
+                </button>
 
-                <button class="option" onclick="plead(1)">
+                <button type="button" class="option" onclick="plead(1)">
 
-            🤔 I'm not sure
+                    🤔 I'm not sure
 
-        </button>
+                </button>
 
-                <button class="option" onclick="plead(2)">
+                <button type="button" class="option" onclick="plead(2)">
 
-            😏 Maybe a little
+                    😏 Maybe a little
 
-        </button>
+                </button>
 
-                <button class="option" onclick="plead(3)">
+                <button type="button" class="option" onclick="plead(3)">
 
-            ❤️ I stole yours
+                    ❤️ I stole yours
 
-        </button>
+                </button>
 
             </div>
 
 
-            <div id="pleadReaction" class="reaction">
+            <div id="pleadReaction" class="reaction" style="display:none;">
+
             </div>
 
 
-            <button id="pleadNext" class="primary" style="display:none;" onclick="goToPage(3)">
+            <button type="button" id="pleadNext" class="primary" style="display:none;" onclick="goToPage(3)">
 
-        CONTINUE INVESTIGATION 🔎
+                CONTINUE INVESTIGATION 🔎
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 3 — EVIDENCE
-================================================= -->
+        <!-- =====================================================
+             PAGE 3
+        ====================================================== -->
 
         <section id="page3" class="page">
 
@@ -706,39 +851,39 @@
 
             <div class="options">
 
-                <button class="option" onclick="showEvidence(1)">
+                <button type="button" class="option" onclick="showEvidence(1)">
 
-            📂 Examine Evidence #1
+                    📂 Examine Evidence #1
 
-        </button>
+                </button>
 
-                <button class="option" onclick="showEvidence(2)">
+                <button type="button" class="option" onclick="showEvidence(2)">
 
-            📂 Examine Evidence #2
+                    📂 Examine Evidence #2
 
-        </button>
+                </button>
 
-                <button class="option" onclick="showEvidence(3)">
+                <button type="button" class="option" onclick="showEvidence(3)">
 
-            📂 Examine Evidence #3
+                    📂 Examine Evidence #3
 
-        </button>
+                </button>
 
             </div>
 
 
-            <button id="evidenceNext" class="primary" style="display:none;" onclick="goToPage(4)">
+            <button type="button" id="evidenceNext" class="primary" style="display:none;" onclick="goToPage(4)">
 
-        THE EVIDENCE IS CLEAR 😭
+                THE EVIDENCE IS CLEAR 😭
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 4 — MYSTERY BOX
-================================================= -->
+        <!-- =====================================================
+             PAGE 4
+        ====================================================== -->
 
         <section id="page4" class="page">
 
@@ -763,59 +908,58 @@
 
             <div class="boxes">
 
-
-                <div class="box" onclick="openBox(0)">
-
-                    🎁
-
-                    <span>
-                BOX 1
-            </span>
-
-                </div>
-
-
-                <div class="box" onclick="openBox(1)">
+                <button type="button" class="box" onclick="openBox(0)">
 
                     🎁
 
                     <span>
-                BOX 2
-            </span>
+                        BOX 1
+                    </span>
 
-                </div>
+                </button>
 
 
-                <div class="box" onclick="openBox(2)">
+                <button type="button" class="box" onclick="openBox(1)">
 
                     🎁
 
                     <span>
-                BOX 3
-            </span>
+                        BOX 2
+                    </span>
 
-                </div>
+                </button>
 
+
+                <button type="button" class="box" onclick="openBox(2)">
+
+                    🎁
+
+                    <span>
+                        BOX 3
+                    </span>
+
+                </button>
 
             </div>
 
 
-            <div id="boxReaction" class="reaction">
+            <div id="boxReaction" class="reaction" style="display:none;">
+
             </div>
 
 
-            <button id="boxNext" class="primary" style="display:none;" onclick="goToPage(5)">
+            <button type="button" id="boxNext" class="primary" style="display:none;" onclick="goToPage(5)">
 
-        WHAT'S NEXT? 👀
+                WHAT'S NEXT? 👀
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 5 — MEMORY TEST
-================================================= -->
+        <!-- =====================================================
+             PAGE 5
+        ====================================================== -->
 
         <section id="page5" class="page">
 
@@ -831,7 +975,8 @@
 
                 Let's see how good your memory is. 👀
 
-                <br><br> Which answer sounds most like something <strong>we</strong> would actually do?
+                <br><br> Which answer sounds most like something
+                <strong>we</strong> would actually do?
 
             </p>
 
@@ -840,57 +985,58 @@
 
                 <div class="options">
 
-                    <button class="option" onclick="memoryAnswer(0)">
+                    <button type="button" class="option" onclick="memoryAnswer(0)">
 
-                😂 Laugh about something
-                completely stupid
+                        😂 Laugh about something
+                        completely stupid
 
-            </button>
-
-
-                    <button class="option" onclick="memoryAnswer(1)">
-
-                ❤️ Have a serious
-                conversation
-
-            </button>
+                    </button>
 
 
-                    <button class="option" onclick="memoryAnswer(2)">
+                    <button type="button" class="option" onclick="memoryAnswer(1)">
 
-                🥹 Make a random
-                little memory
+                        ❤️ Have a serious
+                        conversation
 
-            </button>
+                    </button>
 
 
-                    <button class="option" onclick="memoryAnswer(3)">
+                    <button type="button" class="option" onclick="memoryAnswer(2)">
 
-                😭 All of the above
+                        🥹 Make a random
+                        little memory
 
-            </button>
+                    </button>
+
+
+                    <button type="button" class="option" onclick="memoryAnswer(3)">
+
+                        😭 All of the above
+
+                    </button>
 
                 </div>
 
             </div>
 
 
-            <div id="memoryReaction" class="reaction">
+            <div id="memoryReaction" class="reaction" style="display:none;">
+
             </div>
 
 
-            <button id="memoryNext" class="primary" style="display:none;" onclick="goToPage(6)">
+            <button type="button" id="memoryNext" class="primary" style="display:none;" onclick="goToPage(6)">
 
-        NEXT LEVEL 🎮
+                NEXT LEVEL 🎮
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 6 — ESCAPING REWARD
-================================================= -->
+        <!-- =====================================================
+             PAGE 6
+        ====================================================== -->
 
         <section id="page6" class="page">
 
@@ -915,24 +1061,25 @@
 
             <div class="reward-area">
 
-                <button id="rewardButton" class="primary">
+                <button type="button" id="rewardButton" class="primary">
 
-            CLAIM MY REWARD 🎁
+                    CLAIM MY REWARD 🎁
 
-        </button>
+                </button>
 
             </div>
 
 
-            <div id="rewardReaction" class="reaction">
+            <div id="rewardReaction" class="reaction" style="display:none;">
+
             </div>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 7 — SECRET LEVEL
-================================================= -->
+        <!-- =====================================================
+             PAGE 7
+        ====================================================== -->
 
         <section id="page7" class="page">
 
@@ -951,24 +1098,24 @@
                 <br><br>
 
                 <strong>
-            SECRET LEVEL UNLOCKED.
-        </strong>
+                    SECRET LEVEL UNLOCKED.
+                </strong>
 
             </p>
 
 
-            <button class="primary" onclick="goToPage(8)">
+            <button type="button" class="primary" onclick="goToPage(8)">
 
-        OPEN SECRET LEVEL ❤️
+                OPEN SECRET LEVEL ❤️
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 8 — SWEET MESSAGE
-================================================= -->
+        <!-- =====================================================
+             PAGE 8
+        ====================================================== -->
 
         <section id="page8" class="page">
 
@@ -991,18 +1138,18 @@
             </div>
 
 
-            <button id="finalButton" class="primary" style="display:none;" onclick="finishGame()">
+            <button type="button" id="finalButton" class="primary" style="display:none;" onclick="finishGame()">
 
-        COMPLETE THE MISSION ❤️
+                COMPLETE THE MISSION ❤️
 
-    </button>
+            </button>
 
         </section>
 
 
-        <!-- =================================================
-     PAGE 9 — FINAL
-================================================= -->
+        <!-- =====================================================
+             PAGE 9
+        ====================================================== -->
 
         <section id="page9" class="page">
 
@@ -1049,53 +1196,73 @@
                 <br>
 
                 <strong>
-            there is no punishment
-            for that crime.
-        </strong> 😂❤️
+                    there is no punishment
+                    for that crime.
+                </strong> 😂❤️
 
             </p>
 
 
-            <button class="primary" onclick="celebrate()">
+            <button type="button" class="primary" onclick="celebrate()">
 
-        ACCEPT MY VERDICT ❤️
+                ACCEPT MY VERDICT ❤️
 
-    </button>
+            </button>
 
         </section>
 
-
-    </div>
+    </main>
 
 
     <script>
-        /* =====================================================
-                                                                                                                                                                                                                                                                                                                   PAGE SYSTEM
-                                                                                                                                                                                                                                                                                                                ===================================================== */
+        /* =========================================================
+                   GAME STATE
+                ========================================================= */
 
         let currentPage = 1;
 
+        let evidenceCount = 0;
+
+        let boxOpened = false;
+
+        let rewardAttempts = 0;
+
+        let typewriterStarted = false;
+
+
+        /* =========================================================
+           PAGE NAVIGATION
+        ========================================================= */
 
         function goToPage(page) {
 
+            const target =
+                document.getElementById(
+                    "page" + page
+                );
+
+            if (!target) {
+                console.error(
+                    "Page not found:",
+                    page
+                );
+
+                return;
+            }
+
+
             document
                 .querySelectorAll(".page")
-                .forEach(element => {
+                .forEach(function(pageElement) {
 
-                    element.classList.remove(
+                    pageElement.classList.remove(
                         "active"
                     );
 
                 });
 
 
-            document
-                .getElementById(
-                    "page" + page
-                )
-                .classList.add(
-                    "active"
-                );
+            target.classList.add("active");
 
 
             currentPage = page;
@@ -1104,23 +1271,26 @@
             updateProgress();
 
 
-            document
-                .querySelector(".game")
-                .scrollTop = 0;
+            const game =
+                document.querySelector(".game");
+
+            if (game) {
+                game.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
 
 
             if (page === 8) {
-
                 startTypewriter();
-
             }
-
         }
 
 
-        /* =====================================================
-           PROGRESS
-        ===================================================== */
+        /* =========================================================
+           PROGRESS BAR
+        ========================================================= */
 
         function updateProgress() {
 
@@ -1128,6 +1298,8 @@
                 document.getElementById(
                     "progress"
                 );
+
+            if (!progress) return;
 
 
             const percent =
@@ -1139,20 +1311,19 @@
         }
 
 
-        /* =====================================================
-           PLEA
-        ===================================================== */
+        /* =========================================================
+           PAGE 2 — PLEA
+        ========================================================= */
 
         function plead(choice) {
 
             const buttons =
-                document
-                .querySelectorAll(
+                document.querySelectorAll(
                     "#page2 .option"
                 );
 
 
-            buttons.forEach(button => {
+            buttons.forEach(function(button) {
 
                 button.classList.remove(
                     "selected"
@@ -1161,10 +1332,13 @@
             });
 
 
-            buttons[choice]
-                .classList.add(
-                    "selected"
-                );
+            if (buttons[choice]) {
+
+                buttons[choice]
+                    .classList.add(
+                        "selected"
+                    );
+            }
 
 
             const messages = [
@@ -1180,37 +1354,30 @@
             ];
 
 
-            document
-                .getElementById(
+            const reaction =
+                document.getElementById(
                     "pleadReaction"
-                )
-                .innerHTML =
+                );
+
+
+            reaction.innerHTML =
                 messages[choice];
 
 
-            document
-                .getElementById(
-                    "pleadReaction"
-                )
-                .style.display =
+            reaction.style.display =
                 "block";
 
 
-            document
-                .getElementById(
+            document.getElementById(
                     "pleadNext"
-                )
-                .style.display =
-                "inline-block";
+                ).style.display =
+                "flex";
         }
 
 
-        /* =====================================================
-           EVIDENCE
-        ===================================================== */
-
-        let evidenceCount = 0;
-
+        /* =========================================================
+           PAGE 3 — EVIDENCE
+        ========================================================= */
 
         function showEvidence(number) {
 
@@ -1218,6 +1385,9 @@
                 document.getElementById(
                     "evidence" + number
                 );
+
+
+            if (!evidence) return;
 
 
             if (
@@ -1229,49 +1399,46 @@
                     "block";
 
                 evidenceCount++;
-
             }
 
 
             if (evidenceCount >= 3) {
 
-                document
-                    .getElementById(
+                document.getElementById(
                         "evidenceNext"
-                    )
-                    .style.display =
-                    "inline-block";
-
+                    ).style.display =
+                    "flex";
             }
         }
 
 
-        /* =====================================================
-           MYSTERY BOX
-        ===================================================== */
-
-        let boxOpened = false;
-
+        /* =========================================================
+           PAGE 4 — MYSTERY BOX
+        ========================================================= */
 
         function openBox(number) {
 
-            if (boxOpened) return;
+            if (boxOpened) {
+                return;
+            }
 
 
             boxOpened = true;
 
 
             const boxes =
-                document
-                .querySelectorAll(
+                document.querySelectorAll(
                     ".box"
                 );
 
 
-            boxes[number]
-                .classList.add(
-                    "opened"
-                );
+            if (boxes[number]) {
+
+                boxes[number]
+                    .classList.add(
+                        "opened"
+                    );
+            }
 
 
             const messages = [
@@ -1285,45 +1452,40 @@
             ];
 
 
-            document
-                .getElementById(
+            const reaction =
+                document.getElementById(
                     "boxReaction"
-                )
-                .innerHTML =
+                );
+
+
+            reaction.innerHTML =
                 messages[number];
 
 
-            document
-                .getElementById(
-                    "boxReaction"
-                )
-                .style.display =
+            reaction.style.display =
                 "block";
 
 
-            document
-                .getElementById(
+            document.getElementById(
                     "boxNext"
-                )
-                .style.display =
-                "inline-block";
+                ).style.display =
+                "flex";
         }
 
 
-        /* =====================================================
-           MEMORY
-        ===================================================== */
+        /* =========================================================
+           PAGE 5 — MEMORY
+        ========================================================= */
 
         function memoryAnswer(choice) {
 
             const buttons =
-                document
-                .querySelectorAll(
+                document.querySelectorAll(
                     "#page5 .option"
                 );
 
 
-            buttons.forEach(button => {
+            buttons.forEach(function(button) {
 
                 button.classList.remove(
                     "selected"
@@ -1332,10 +1494,13 @@
             });
 
 
-            buttons[choice]
-                .classList.add(
-                    "selected"
-                );
+            if (buttons[choice]) {
+
+                buttons[choice]
+                    .classList.add(
+                        "selected"
+                    );
+            }
 
 
             const messages = [
@@ -1351,34 +1516,30 @@
             ];
 
 
-            document
-                .getElementById(
+            const reaction =
+                document.getElementById(
                     "memoryReaction"
-                )
-                .innerHTML =
+                );
+
+
+            reaction.innerHTML =
                 messages[choice];
 
 
-            document
-                .getElementById(
-                    "memoryReaction"
-                )
-                .style.display =
+            reaction.style.display =
                 "block";
 
 
-            document
-                .getElementById(
+            document.getElementById(
                     "memoryNext"
-                )
-                .style.display =
-                "inline-block";
+                ).style.display =
+                "flex";
         }
 
 
-        /* =====================================================
-           ESCAPING REWARD BUTTON
-        ===================================================== */
+        /* =========================================================
+           PAGE 6 — ESCAPING REWARD
+        ========================================================= */
 
         const rewardButton =
             document.getElementById(
@@ -1386,7 +1547,10 @@
             );
 
 
-        let rewardAttempts = 0;
+        const rewardArea =
+            document.querySelector(
+                ".reward-area"
+            );
 
 
         function escapeReward() {
@@ -1394,36 +1558,77 @@
             rewardAttempts++;
 
 
-            const area =
-                document.querySelector(
-                    ".reward-area"
-                );
+            if (rewardAttempts >= 5) {
+
+                rewardButton.innerText =
+                    "OKAY OKAY 😭❤️";
+
+                rewardButton.style.left =
+                    "50%";
+
+                rewardButton.style.top =
+                    "50%";
+
+                rewardButton.style.transform =
+                    "translate(-50%, -50%)";
+
+                return;
+            }
+
+
+            const areaWidth =
+                rewardArea.clientWidth;
+
+
+            const areaHeight =
+                rewardArea.clientHeight;
+
+
+            const buttonWidth =
+                rewardButton.offsetWidth;
+
+
+            const buttonHeight =
+                rewardButton.offsetHeight;
+
+
+            const padding = 10;
 
 
             const maxX =
                 Math.max(
-                    0,
-                    area.clientWidth -
-                    rewardButton.offsetWidth
+                    padding,
+                    areaWidth -
+                    buttonWidth -
+                    padding
                 );
 
 
             const maxY =
                 Math.max(
-                    0,
-                    area.clientHeight -
-                    rewardButton.offsetHeight
+                    padding,
+                    areaHeight -
+                    buttonHeight -
+                    padding
                 );
 
 
             const x =
+                padding +
                 Math.random() *
-                maxX;
+                Math.max(
+                    0,
+                    maxX - padding
+                );
 
 
             const y =
+                padding +
                 Math.random() *
-                maxY;
+                Math.max(
+                    0,
+                    maxY - padding
+                );
 
 
             rewardButton.style.left =
@@ -1438,36 +1643,59 @@
                 "none";
 
 
-            if (rewardAttempts === 3) {
+            if (rewardAttempts === 1) {
+
+                rewardButton.innerText =
+                    "NOPE 😂";
+            } else if (rewardAttempts === 2) {
+
+                rewardButton.innerText =
+                    "TOO SLOW 😭";
+            } else if (rewardAttempts === 3) {
 
                 rewardButton.innerText =
                     "YOU REALLY WANT IT? 😂";
-
-            }
-
-
-            if (rewardAttempts >= 5) {
+            } else if (rewardAttempts === 4) {
 
                 rewardButton.innerText =
-                    "OKAY OKAY 😭❤️";
-
+                    "FINE... TRY AGAIN 😭❤️";
             }
         }
 
 
+        /*
+         * Desktop:
+         * Move when the mouse gets close.
+         */
+
         rewardButton.addEventListener(
             "mouseenter",
-            escapeReward
+            function() {
+
+                if (rewardAttempts < 5) {
+
+                    escapeReward();
+                }
+
+            }
         );
 
+
+        /*
+         * Mobile:
+         * Move when she touches it.
+         */
 
         rewardButton.addEventListener(
             "touchstart",
             function(event) {
 
-                event.preventDefault();
+                if (rewardAttempts < 5) {
 
-                escapeReward();
+                    event.preventDefault();
+
+                    escapeReward();
+                }
 
             }, {
                 passive: false
@@ -1475,18 +1703,14 @@
         );
 
 
-        /* =====================================================
-           EVENTUAL CLICK
-        ===================================================== */
+        /*
+         * Click:
+         * After five attempts, allow her to continue.
+         */
 
         rewardButton.addEventListener(
             "click",
             function() {
-
-                /*
-                 * After enough attempts,
-                 * let her win.
-                 */
 
                 if (rewardAttempts >= 5) {
 
@@ -1495,24 +1719,21 @@
                 } else {
 
                     escapeReward();
-
                 }
 
             }
         );
 
 
-        /* =====================================================
-           TYPEWRITER
-        ===================================================== */
-
-        let typewriterStarted = false;
-
+        /* =========================================================
+           PAGE 8 — TYPEWRITER
+        ========================================================= */
 
         function startTypewriter() {
 
-            if (typewriterStarted)
+            if (typewriterStarted) {
                 return;
+            }
 
 
             typewriterStarted = true;
@@ -1547,6 +1768,15 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
                 );
 
 
+            const finalButton =
+                document.getElementById(
+                    "finalButton"
+                );
+
+
+            element.textContent = "";
+
+
             let index = 0;
 
 
@@ -1554,10 +1784,11 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
 
                 if (index < text.length) {
 
-                    element.innerHTML +=
+                    element.textContent +=
                         text.charAt(index);
 
                     index++;
+
 
                     setTimeout(
                         type,
@@ -1566,14 +1797,9 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
 
                 } else {
 
-                    document
-                        .getElementById(
-                            "finalButton"
-                        )
-                        .style.display =
-                        "inline-block";
+                    finalButton.style.display =
+                        "flex";
                 }
-
             }
 
 
@@ -1581,24 +1807,29 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
         }
 
 
-        /* =====================================================
-           FINISH
-        ===================================================== */
+        /* =========================================================
+           FINISH GAME
+        ========================================================= */
 
         function finishGame() {
 
             createConfetti();
 
+
             setTimeout(
-                () => goToPage(9),
+                function() {
+
+                    goToPage(9);
+
+                },
                 1200
             );
         }
 
 
-        /* =====================================================
+        /* =========================================================
            CONFETTI
-        ===================================================== */
+        ========================================================= */
 
         function createConfetti() {
 
@@ -1636,41 +1867,46 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
 
 
                 piece.style.left =
-                    Math.random() * 100 +
+                    Math.random() *
+                    100 +
                     "vw";
 
 
                 piece.style.animationDelay =
-                    Math.random() * 0.8 +
+                    Math.random() *
+                    0.8 +
                     "s";
 
 
                 piece.style.fontSize =
                     (
                         10 +
-                        Math.random() * 18
+                        Math.random() *
+                        18
                     ) +
                     "px";
 
 
-                document
-                    .body
-                    .appendChild(
-                        piece
-                    );
+                document.body.appendChild(
+                    piece
+                );
 
 
                 setTimeout(
-                    () => piece.remove(),
+                    function() {
+
+                        piece.remove();
+
+                    },
                     4000
                 );
             }
         }
 
 
-        /* =====================================================
+        /* =========================================================
            FINAL CELEBRATION
-        ===================================================== */
+        ========================================================= */
 
         function celebrate() {
 
@@ -1678,7 +1914,7 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
 
 
             setTimeout(
-                () => {
+                function() {
 
                     alert(
                         "❤️ CASE CLOSED.\n\n" +
@@ -1692,9 +1928,9 @@ but because seeing you smile is a pretty good prize. 🥹❤️`;
         }
 
 
-        /* =====================================================
+        /* =========================================================
            INITIALIZE
-        ===================================================== */
+        ========================================================= */
 
         updateProgress();
     </script>
