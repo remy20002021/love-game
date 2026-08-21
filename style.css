@@ -1,0 +1,641 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: white;
+    background: radial-gradient( circle at 50% 0%, #61286b 0%, #25132f 42%, #0b0710 100%);
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient( rgba(255, 255, 255, .8) 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .12;
+    animation: starsMove 30s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-45px);
+    }
+}
+
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.heart {
+    position: fixed;
+    bottom: -60px;
+    font-size: clamp(18px, 4vw, 30px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: .55;
+    animation: floatHeart var(--duration, 10s) linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.heart1 {
+    left: 8%;
+    --duration: 9s;
+}
+
+.heart2 {
+    left: 24%;
+    --duration: 12s;
+    --delay: 2s;
+}
+
+.heart3 {
+    left: 45%;
+    --duration: 10s;
+    --delay: 4s;
+}
+
+.heart4 {
+    left: 68%;
+    --duration: 13s;
+    --delay: 1s;
+}
+
+.heart5 {
+    left: 87%;
+    --duration: 11s;
+    --delay: 3s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(.7) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .65;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.15) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   GAME
+========================================= */
+
+.game {
+    position: relative;
+    z-index: 5;
+    width: min( calc(100% - 24px), 620px);
+    min-height: calc(100dvh - 24px);
+    margin: 12px auto;
+    padding: clamp(20px, 5vw, 40px);
+    background: rgba(15, 9, 24, .94);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: clamp(20px, 5vw, 30px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.progress-container {
+    width: 100%;
+    height: 6px;
+    margin-bottom: 28px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient( 90deg, #ff477c, #ff9fc0);
+    transition: width .5s ease;
+}
+
+
+/* =========================================
+   PAGES
+========================================= */
+
+.page {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: pageIn .45s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+.icon {
+    font-size: clamp(48px, 13vw, 90px);
+    line-height: 1;
+    margin: 8px 0 18px;
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+h1 {
+    font-size: clamp(26px, 7vw, 42px);
+    line-height: 1.15;
+    color: #ff83aa;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: clamp(21px, 5.8vw, 31px);
+    line-height: 1.2;
+    color: #ff9fbd;
+    margin-bottom: 18px;
+}
+
+p {
+    max-width: 520px;
+    margin: 0 auto 14px;
+    color: #dedbe2;
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.highlight {
+    color: #ff8eae;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    outline: none;
+    min-height: 48px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: clamp(14px, 3.8vw, 17px);
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 360px);
+    margin-top: 24px;
+    color: white;
+    background: linear-gradient( 135deg, #ff477c, #ff729a);
+    box-shadow: 0 8px 25px rgba(255, 71, 124, .3);
+}
+
+.primary:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+
+/* =========================================
+   HIDDEN
+========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   CASE FILE
+========================================= */
+
+.case-file {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    padding: clamp(16px, 4vw, 22px);
+    text-align: left;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .055);
+    border-left: 4px solid #ff5d8a;
+}
+
+.case-file p {
+    margin: 7px 0;
+    font-size: clamp(14px, 3.6vw, 16px);
+    line-height: 1.55;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.options {
+    width: 100%;
+    max-width: 520px;
+    margin: 22px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 17px;
+    color: #eeeeee;
+    background: rgba(255, 255, 255, .065);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.option:hover {
+    background: rgba(255, 95, 140, .17);
+}
+
+.option.selected {
+    background: #ff4f81;
+    border-color: #ff4f81;
+    box-shadow: 0 5px 18px rgba(255, 79, 129, .25);
+}
+
+
+/* =========================================
+   REACTION
+========================================= */
+
+.reaction {
+    width: 100%;
+    max-width: 520px;
+    margin: 18px auto 0;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .055);
+    color: #ff9fbd;
+    font-size: clamp(14px, 3.7vw, 17px);
+    line-height: 1.6;
+    animation: pageIn .4s ease;
+}
+
+
+/* =========================================
+   EVIDENCE
+========================================= */
+
+.evidence-container {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+}
+
+.evidence {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(255, 94, 138, .11);
+    border: 1px solid rgba(255, 94, 138, .22);
+    animation: evidenceIn .4s ease;
+}
+
+.evidence.visible {
+    display: block;
+}
+
+@keyframes evidenceIn {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================
+   MYSTERY BOXES
+========================================= */
+
+.boxes {
+    width: 100%;
+    max-width: 520px;
+    margin: 25px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(7px, 2vw, 14px);
+}
+
+.box {
+    width: 100%;
+    min-height: clamp(105px, 25vw, 145px);
+    padding: 10px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient( 145deg, #702b69, #3b1c4d);
+    border: 1px solid rgba(255, 255, 255, .15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(35px, 10vw, 52px);
+}
+
+.box span {
+    margin-top: 7px;
+    font-size: clamp(10px, 2.8vw, 13px);
+    color: #ddd;
+}
+
+.box:hover {
+    transform: translateY(-6px) rotate(-2deg);
+    box-shadow: 0 12px 30px rgba(255, 80, 140, .25);
+}
+
+.box.opened {
+    transform: scale(.95);
+    opacity: .7;
+}
+
+
+/* =========================================
+   REWARD
+========================================= */
+
+.reward-area {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: clamp(200px, 45vw, 280px);
+    margin: 15px auto 0;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .025);
+    overflow: hidden;
+}
+
+.reward-button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85%, 300px);
+    margin: 0;
+}
+
+
+/* =========================================
+   SECRET
+========================================= */
+
+.secret {
+    font-size: clamp(65px, 18vw, 115px);
+    line-height: 1;
+    margin: 20px 0;
+    animation: secretPulse 1.2s infinite;
+}
+
+@keyframes secretPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+.typewriter {
+    width: 100%;
+    max-width: 520px;
+    min-height: 220px;
+    margin: 20px auto 0;
+    padding: clamp(16px, 4vw, 22px);
+    text-align: left;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .05);
+    color: #eeeeee;
+    font-size: clamp(14px, 3.8vw, 18px);
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   CONFETTI
+========================================= */
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+    .game {
+        width: calc(100% - 14px);
+        min-height: calc(100dvh - 14px);
+        margin: 7px auto;
+        padding: 16px 13px;
+        border-radius: 18px;
+    }
+    .progress-container {
+        margin-bottom: 17px;
+    }
+    .icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+    h1 {
+        font-size: 25px;
+    }
+    h2 {
+        font-size: 21px;
+    }
+    p {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+    button {
+        min-height: 48px;
+        padding: 11px 14px;
+    }
+    .boxes {
+        gap: 5px;
+    }
+    .box {
+        min-height: 100px;
+        border-radius: 14px;
+    }
+}
+
+
+/* =========================================
+   LANDSCAPE PHONES
+========================================= */
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .game {
+        width: min(94vw, 850px);
+        min-height: calc(100dvh - 12px);
+        margin: 6px auto;
+        padding: 14px 25px;
+    }
+    .icon {
+        font-size: 42px;
+        margin: 4px 0 8px;
+    }
+    h1 {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+    h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+    p {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+    .options {
+        margin-top: 12px;
+        gap: 7px;
+    }
+    .option {
+        min-height: 42px;
+        padding: 9px 14px;
+    }
+    .primary {
+        margin-top: 12px;
+        min-height: 42px;
+    }
+    .reward-area {
+        height: 150px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+    button {
+        min-height: 50px;
+    }
+    .box {
+        min-height: 110px;
+    }
+}
